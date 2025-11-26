@@ -49,7 +49,7 @@ function App() {
         </div>
 
         <h1 className="text-2xl font-bold text-slate-700 mb-6 text-center">
-          💸 Bill Splitter
+          💸 Spliit.io
         </h1>
 
         <div className="space-y-4">
