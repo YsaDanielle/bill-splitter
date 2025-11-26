@@ -5,7 +5,7 @@ function App() {
   const [bill, setBill] = useState(""); 
   const [tip, setTip] = useState(0);    
   const [people, setPeople] = useState(1); 
-  const [currency, setCurrency] = useState("₱"); // Default to Peso
+  const [currency, setCurrency] = useState("₱"); 
 
   // LOGIC
   const billNum = parseFloat(bill);
@@ -39,7 +39,7 @@ function App() {
           <select 
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
-            className="bg-slate-100 text-slate-700 font-bold p-2 rounded cursor-pointer outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+            className="bg-slate-100 text-slate-700 font-bold p-2 rounded cursor-pointer outline-none focus:ring-2 focus:ring-sky-300 text-sm"
           >
             <option value="₱">PHP (₱)</option>
             <option value="$">USD ($)</option>
@@ -63,7 +63,7 @@ function App() {
                 type="number" 
                 placeholder="0.00"
                 value={bill}
-                className="w-full bg-slate-100 p-2 pl-8 rounded text-right text-slate-800 font-bold outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full bg-slate-100 p-2 pl-8 rounded text-right text-slate-800 font-bold outline-none focus:ring-2 focus:ring-sky-300"
                 onChange={(e) => setBill(e.target.value)}
               />
             </div>
@@ -77,7 +77,11 @@ function App() {
                  <button 
                    key={percentage}
                    onClick={() => setTip(percentage)}
-                   className={`py-2 rounded transition font-bold ${tip === percentage ? 'bg-purple-600 text-white shadow-lg scale-105' : 'bg-slate-800 text-white hover:bg-purple-500'}`}
+                   className={`py-2 rounded transition font-bold text-slate-900 
+                   ${tip === percentage 
+                     ? 'bg-gradient-to-r from-sky-300 to-indigo-300 shadow-lg scale-105'
+                     : 'bg-slate-800 text-white hover:bg-sky-500'
+                   }`}
                  >
                    {percentage}%
                  </button>
@@ -91,7 +95,7 @@ function App() {
             <input 
               type="number" 
               value={people}
-              className="w-full bg-slate-100 p-2 rounded text-right text-slate-800 font-bold outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full bg-slate-100 p-2 rounded text-right text-slate-800 font-bold outline-none focus:ring-2 focus:ring-sky-300"
               onChange={(e) => setPeople(e.target.value)}
             />
           </div>
@@ -104,7 +108,7 @@ function App() {
               <p className="font-bold">Tip Amount</p>
               <p className="text-xs text-slate-400">/ person</p>
             </div>
-            <h2 className="text-3xl text-purple-400 font-bold">
+            <h2 className="text-3xl text-sky-300 font-bold">
               {currency}{tipAmount.toFixed(2)}
             </h2>
           </div>
@@ -114,14 +118,15 @@ function App() {
               <p className="font-bold">Total</p>
               <p className="text-xs text-slate-400">/ person</p>
             </div>
-            <h2 className="text-3xl text-purple-400 font-bold">
+            <h2 className="text-3xl text-sky-300 font-bold">
               {currency}{totalPerPerson.toFixed(2)}
             </h2>
           </div>
           
+          {/* RESET BUTTON */}
           <button 
             onClick={handleReset}
-            className="w-full mt-6 bg-purple-500 text-slate-900 font-bold py-2 rounded hover:bg-purple-400 uppercase transition"
+            className="w-full mt-6 bg-gradient-to-r from-sky-500 to-indigo-500 text-slate-900 font-bold py-2 rounded hover:from-sky-400 hover:to-indigo-400 uppercase transition"
           >
             Reset
           </button>
